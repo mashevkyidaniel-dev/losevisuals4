@@ -1,0 +1,44 @@
+name: Build Visuals Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14"
+
+      - name: Generate mod project
+        run: python "make (1).py"
+
+      - name: Build mod
+        run: gradle build
+
+      - name: Upload mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Visuals-Mod
+          path: build/libs/*.jar
+          
